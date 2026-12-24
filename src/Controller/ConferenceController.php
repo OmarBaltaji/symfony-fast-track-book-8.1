@@ -5,11 +5,10 @@ namespace App\Controller;
 use App\Entity\Conference;
 use App\Repository\CommentRepository;
 use App\Repository\ConferenceRepository;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+// use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Twig\Environment;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 
 final class ConferenceController extends AbstractController
@@ -36,9 +35,12 @@ final class ConferenceController extends AbstractController
         // );
     }
 
-    #[Route('/conference/{id}', name: 'conference')]
     // public function show(Environment $twig, #[MapEntity] Conference $conference, CommentRepository $commentRepository, #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0): Response
-    public function show(#[MapEntity] Conference $conference, CommentRepository $commentRepository, #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0): Response
+    // #[Route('/conference/{id}', name: 'conference')]
+    // public function show(#[MapEntity] Conference $conference, CommentRepository $commentRepository, #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0): Response
+    
+    #[Route('/conference/{slug:conference}', name: 'conference')]
+    public function show(Conference $conference, CommentRepository $commentRepository, #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0): Response
     {
         $paginator = $commentRepository->getCommentPaginator($conference, $offset);
 
